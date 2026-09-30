@@ -50,7 +50,6 @@ Dev server runs on port 3000. Ensure the backend (port 5000) is running for API 
 Set `NEXT_PUBLIC_BACKEND_URL` if the frontend should call a non-local backend.
 
 ## Features
-- Parent DNA upload + child trait/health prediction (`/parents`, `/child-results`)
 - Punnett-style visualizations and genotype heatmaps
 - PDF report generation
 - Supported gene lookup tool (`/lookup`, backend `/gene_lookup`)
