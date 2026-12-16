@@ -1,9 +1,11 @@
 import json
 import os
 from pathlib import Path
+import re
 from uuid import uuid4
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
+from inheritance.api import bp as inheritance_bp
 from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.utils import secure_filename
 from utils import risk_engine, trait_engine
@@ -18,7 +20,16 @@ from utils.gene_lookup import search_supported_genes
 from utils.ancestry_inference import infer_global_ancestry_from_file
 from utils.prs_engine import compute_all_trait_prs
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path.home() / ".env")
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+except ImportError:
+    pass
+
+
 app = Flask(__name__)
+app.register_blueprint(inheritance_bp)
 CSRF_COOKIE_SECURE = True
 
 allowed_origins = [
@@ -33,8 +44,11 @@ CORS(
         r"/generate_pdf": {"origins": allowed_origins},
         r"/gene_lookup": {"origins": allowed_origins},
         r"/gwas_traits": {"origins": allowed_origins},
+        r"/alphagenome_variant": {"origins": allowed_origins},
         r"/height_pgs": {"origins": allowed_origins},
         r"/status": {"origins": allowed_origins},
+        r"/inheritance/simulate": {"origins": allowed_origins},
+        r"/inheritance/segments": {"origins": allowed_origins},
         r"/": {"origins": allowed_origins},
     },
 )
@@ -42,13 +56,7 @@ CORS(
 # Key SNPs to surface for Punnett-style views
 EYE_SNPS = ["rs12913832", "rs1129038", "rs1800407", "rs12896399", "rs16891982"]
 HAIR_SNPS = ["rs12821256", "rs1805008", "rs1805007", "rs1805009", "rs16891982"]
-SKIN_SNPS = [
-    "rs1426654",  # SLC24A5
-    "rs16891982", # SLC45A2
-    "rs1042602",  # TYR
-    "rs1800407",  # OCA2
-    "rs1805007",  # MC1R
-]
+SKIN_SNPS = [ "rs1426654",  "rs16891982","rs1042602",  "rs1800407",  "rs1805007",  "rs1805008",  "rs1805009",  "rs12913832",  "rs1129038",  "rs12896399"]
 BLOOD_SNPS = ["rs8176719", "rs8176746", "rs590787"]
 APOE_SNPS = ["rs429358", "rs7412"]
 DIET_SNPS = ["rs4988235", "rs762551", "rs1801133", "rs2282679", "rs12785878", "rs10741657"]
@@ -270,7 +278,7 @@ def status():
 
 @app.route("/", methods=["GET"])
 def root():
-    return jsonify({"status": "Backend running", "endpoints": ["/status", "/upload_dna", "/upload_parents", "/generate_pdf", "/gene_lookup", "/gwas_traits", "/height_pgs"]})
+    return jsonify({"status": "Backend running", "endpoints": ["/status", "/upload_dna", "/upload_parents", "/generate_pdf", "/gene_lookup", "/gwas_traits", "/height_pgs", "/inheritance/simulate", "/inheritance/segments"]})
 
 
 # ---------------------------------------------------------
@@ -336,6 +344,28 @@ def gwas_traits():
         "result_count": len(traits),
         "traits": traits,
     })
+
+
+@app.post("/alphagenome_variant")
+def alphagenome_variant():
+    """Score one explicitly selected variant; no uploaded genome is retained."""
+    payload = request.get_json(silent=True) or {}
+    variant = str(payload.get("variant") or "").strip()
+    if not re.fullmatch(r"(?:chr)?(?:[1-9]|1[0-9]|2[0-2]|X|Y|M|MT):[1-9][0-9]*:[ACGTN]+>[ACGTN]+", variant, re.IGNORECASE):
+        return error_response(
+            "Enter a variant as chr:position:ref>alt using 1-based coordinates, such as chr9:128225994:G>A"
+        )
+
+    try:
+        from utils.alphagenome_analysis import score_variant
+        result = score_variant(variant)
+    except RuntimeError as exc:
+        return error_response(str(exc), status_code=503)
+    except Exception:
+        app.logger.exception("AlphaGenome variant scoring failed")
+        return error_response("AlphaGenome could not score this variant. Check the variant and API configuration.", status_code=502)
+
+    return jsonify(result)
 
 
 # ---------------------------------------------------------

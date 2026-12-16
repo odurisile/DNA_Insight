@@ -18,6 +18,7 @@ import {
   Typography,
 } from "@mui/material";
 import { fetchGwasTraits } from "@/lib/api";
+import AlphaGenomeVariantPanel from "@/components/AlphaGenomeVariantPanel";
 import { AnalysisProgress, ConfidenceGuide, DemoGenomeButton, SessionNotice } from "@/components/AnalysisUX";
 
 export default function TraitsPage() {
@@ -182,6 +183,7 @@ export default function TraitsPage() {
               )}
             </CardContent>
           </Card>
+          <AlphaGenomeVariantPanel title="AlphaGenome evidence for a trait variant" />
         </Stack>
       )}
     </div>

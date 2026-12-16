@@ -127,7 +127,7 @@ def generate_pdf_report(user_name, traits, health, child=None):
 
     if child:
         y = height - 60
-        y = section_title(pdf, "Child Predictor", y)
+        y = section_title(pdf, "Genome Blender", y)
 
         child_traits = child["child_traits"]
         y = text_block(pdf, 50, y, "Eye Color", child_traits["eye_color"]["result"])

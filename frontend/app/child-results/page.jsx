@@ -6,6 +6,7 @@ import Link from "next/link";
 import ChildAvatar from '@/components/ChildAvatar';
 import HeightPGSCard from "@/components/HeightPGSCard";
 import GeneInfoTooltip from "@/components/GeneInfoTooltip";
+import AlphaGenomeVariantPanel from "@/components/AlphaGenomeVariantPanel";
 import { ConfidenceGuide, SessionNotice } from "@/components/AnalysisUX";
 
 const DEBUG_TRAIT_GROUPS = {
@@ -1571,6 +1572,8 @@ export default function ChildResults() {
           </Typography>
         </CardContent>
       </Card>
+
+      <AlphaGenomeVariantPanel title="Explore a parent or child trait variant with AlphaGenome" />
 
       {renderBloodTypeChart()}
 

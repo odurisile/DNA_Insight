@@ -18,6 +18,7 @@ Create a `.env` (or `.env.local`) in the repo root using `.env.example`:
 ```
 OPENAI_API_KEY=your_openai_api_key
 OPENAI_MODEL=gpt-4o-mini
+ALPHAGENOME_API_KEY=your_alphagenome_api_key
 NEXT_PUBLIC_BACKEND_URL=http://127.0.0.1:5000
 CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 ```
@@ -54,10 +55,18 @@ Set `NEXT_PUBLIC_BACKEND_URL` if the frontend should call a non-local backend.
 - PDF report generation
 - Supported gene lookup tool (`/lookup`, backend `/gene_lookup`)
 - GWAS trait explorer (`/traits`, backend `/gwas_traits`)
+- On-demand AlphaGenome variant scoring with feature attributions and Atlas links embedded in Trait Studio and Genome Blender results (backend `/alphagenome_variant`)
 - In-memory results cache: only a small `childResultId` is stored in `sessionStorage`; large payloads stay in memory
 - Optional AI summary (`/api/explain-results`) when `OPENAI_API_KEY` is set
 - Height Polygenic Score demo (`/height_pgs` backend, `/height` frontend)
 - Demo privacy policy and terms pages for pre-launch review
+
+## Future Feature: Local Results Cache
+- Let users download an AlphaGenome results cache to their own device and load it later for faster viewing without uploading their genome again or repeating the same AlphaGenome queries.
+- Keep the cache limited to the selected variants, scores, analysis settings, genome build, and model/version metadata; do not include the uploaded genome or raw genotype file.
+- Load and use the cache locally in the browser. Do not send it to the backend or persist it in an app database.
+- Explain that the cache file still contains sensitive genetic information, and give users clear save/load/delete controls.
+- If a later analysis needs genotype data or settings not represented in the cache, ask the user to upload the relevant data again.
 
 ## Basic workflow
 1) Start backend (port 5000).
@@ -84,6 +93,13 @@ Set `NEXT_PUBLIC_BACKEND_URL` if the frontend should call a non-local backend.
 - Backend endpoint: `POST /gwas_traits` with form-data `file` and optional `min_snps`.
 - Frontend page: `/traits`.
 - Scope: scores exact trait strings from the local `gwas_snps` table when the uploaded genome overlaps enough SNPs.
+
+## AlphaGenome Variant Explorer
+- Frontend: embedded in Trait Studio (`/traits`) and Genome Blender results (`/child-results`); enter one variant as `chr:position:ref>alt` using 1-based coordinates (for example `chr9:128225994:G>A`).
+- Backend: `POST /alphagenome_variant` with JSON `{ "variant": "chr9:128225994:G>A" }`.
+- Requires `ALPHAGENOME_API_KEY` in the project `.env` and the `alphagenome` Python package.
+- Scores one explicitly selected variant, returns AVI score/feature attribution and leading assay track context where available, and provides a clickable AlphaGenome Atlas link.
+- The route does not accept or store an uploaded genome. The selected variant is sent to AlphaGenome for scoring; results are research predictions, not clinical interpretations.
 
 ## Height Calibration Engine
 - Configurable calibration lives in `backend/utils/height_calibration/config.yaml`.
