@@ -9,3 +9,5 @@ PyYAML
 reportlab
 scikit-learn
 torch
+python-dotenv
+alphagenome>=0.9.0

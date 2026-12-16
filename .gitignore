@@ -68,3 +68,23 @@ backend/nih/gwas.tsv
 
 # Models
 *joblib
+
+# Python environments
+.venv/
+.venv312/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node dependencies
+node_modules/
+
+# Secrets
+.env
+.env.local
+
+# Machine learning caches
+.cache/

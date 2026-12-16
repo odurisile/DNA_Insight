@@ -69,7 +69,7 @@ export default function ParentsUploadPage() {
       <Card className="section-card">
         <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <Typography variant="h4" gutterBottom>
-            Upload Parent DNA
+            Genome Blender
           </Typography>
           <Typography variant="body2" color="text.secondary">
             This comparison flow is informational only. It produces probabilistic trait estimates for a simulated child profile and should not be treated as medical or reproductive advice.
@@ -138,7 +138,7 @@ export default function ParentsUploadPage() {
             disabled={!files.p1 || !files.p2 || !consent || loading}
             onClick={handleUpload}
           >
-            {loading ? "Simulating…" : "Predict child"}
+            {loading ? "Simulating…" : "Blend genomes"}
           </Button>
           <AnalysisProgress active={loading} message="Comparing both genomes and simulating child outcomes…" />
         </CardContent>

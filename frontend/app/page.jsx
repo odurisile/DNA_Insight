@@ -16,11 +16,11 @@ export default function Home() {
       cta: "Upload & Analyze"
     },
     {
-      title: "Family / Child Predictor",
+      title: "Genome Blender",
       description: "Blend two genomes to see predicted child traits with variant-level transparency.",
       href: "/parents",
       icon: <GroupsIcon color="primary" />,
-      cta: "Predict Together"
+      cta: "Blend Genomes"
     },
     {
       title: "Height Polygenic Score",
@@ -47,7 +47,7 @@ export default function Home() {
               <Button variant="contained" color="primary">Upload my genome</Button>
             </Link>
             <Link href="/parents">
-              <Button variant="outlined" color="inherit">Predict a child</Button>
+              <Button variant="outlined" color="inherit">Genome Blender</Button>
             </Link>
           </Stack>
         </div>
