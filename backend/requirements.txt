@@ -1,5 +1,5 @@
 duckdb
-Flask
+Flask>=3,<4
 flask-cors
 joblib
 numpy

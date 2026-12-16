@@ -4,6 +4,7 @@ from pathlib import Path
 from uuid import uuid4
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
+from inheritance.api import bp as inheritance_bp
 from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.utils import secure_filename
 from utils import risk_engine, trait_engine
@@ -19,6 +20,7 @@ from utils.ancestry_inference import infer_global_ancestry_from_file
 from utils.prs_engine import compute_all_trait_prs
 
 app = Flask(__name__)
+app.register_blueprint(inheritance_bp)
 CSRF_COOKIE_SECURE = True
 
 allowed_origins = [
@@ -35,6 +37,7 @@ CORS(
         r"/gwas_traits": {"origins": allowed_origins},
         r"/height_pgs": {"origins": allowed_origins},
         r"/status": {"origins": allowed_origins},
+        r"/inheritance/simulate": {"origins": allowed_origins},
         r"/": {"origins": allowed_origins},
     },
 )
@@ -270,7 +273,7 @@ def status():
 
 @app.route("/", methods=["GET"])
 def root():
-    return jsonify({"status": "Backend running", "endpoints": ["/status", "/upload_dna", "/upload_parents", "/generate_pdf", "/gene_lookup", "/gwas_traits", "/height_pgs"]})
+    return jsonify({"status": "Backend running", "endpoints": ["/status", "/upload_dna", "/upload_parents", "/generate_pdf", "/gene_lookup", "/gwas_traits", "/height_pgs", "/inheritance/simulate"]})
 
 
 # ---------------------------------------------------------
