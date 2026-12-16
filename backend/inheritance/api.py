@@ -1,9 +1,19 @@
 from flask import Blueprint, jsonify, request
 
 from .model import simulate
+from .segments import summarize_segments
 
 bp = Blueprint("inheritance", __name__, url_prefix="/inheritance")
 MAX_BINS = 10_000
+
+
+@bp.post("/segments")
+def segments():
+    try:
+        result = summarize_segments(request.get_json(silent=True))
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    return jsonify(result)
 
 
 def read_parent(data, key):

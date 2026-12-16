@@ -38,6 +38,7 @@ CORS(
         r"/height_pgs": {"origins": allowed_origins},
         r"/status": {"origins": allowed_origins},
         r"/inheritance/simulate": {"origins": allowed_origins},
+        r"/inheritance/segments": {"origins": allowed_origins},
         r"/": {"origins": allowed_origins},
     },
 )
@@ -273,7 +274,7 @@ def status():
 
 @app.route("/", methods=["GET"])
 def root():
-    return jsonify({"status": "Backend running", "endpoints": ["/status", "/upload_dna", "/upload_parents", "/generate_pdf", "/gene_lookup", "/gwas_traits", "/height_pgs", "/inheritance/simulate"]})
+    return jsonify({"status": "Backend running", "endpoints": ["/status", "/upload_dna", "/upload_parents", "/generate_pdf", "/gene_lookup", "/gwas_traits", "/height_pgs", "/inheritance/simulate", "/inheritance/segments"]})
 
 
 # ---------------------------------------------------------

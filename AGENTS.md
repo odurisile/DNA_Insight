@@ -3,7 +3,7 @@
 Read README.md and docs/ARCHITECTURE.md before changing code. Work on one roadmap issue at a time. Preserve existing behavior, write tests, run the relevant checks, and report actual results. Never invent performance numbers or claim integrations are complete. Keep all fixtures synthetic or licensed. No secrets, credentials, or real personal data in commits.
 
 ## Suggested specialist roles
-- Computational genetics specialist: validate model and assumptions.
+- Computational genetics specialist: follow [the DNA Insight profile](agents/computational-genetics.md) for model review and evidence requirements.
 - AI/data engineer: simulation and reference data.
 - Frontend developer: chromosome painting and uncertainty plots.
 - Testing specialist: reproducibility, conservation and edge cases.
